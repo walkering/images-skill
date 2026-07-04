@@ -1,0 +1,4 @@
+interface:
+  display_name: "ChatGPT2API ImageGen"
+  short_description: "Use your ChatGPT2API image endpoints"
+  default_prompt: "Use $chatgpt2api-imagegen to generate an image with my custom API."
