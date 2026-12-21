@@ -1,6 +1,6 @@
 ---
 name: chatgpt2api-imagegen
-description: Generate and edit raster images through the user's custom ChatGPT2API-compatible image API at chat.codexcli.club. Use when the user asks for 文生图, 图生图, 生图, image generation, image edits, posters, thumbnails, product visuals, or explicitly says to use their own API instead of the official imagegen skill.
+description: Generate and edit raster images through the user's custom ChatGPT2API-compatible image API at codexcli.club. Use when the user asks for 文生图, 图生图, 生图, image generation, image edits, posters, thumbnails, product visuals, or explicitly says to use their own API instead of the official imagegen skill.
 ---
 
 # ChatGPT2API ImageGen
@@ -8,7 +8,7 @@ description: Generate and edit raster images through the user's custom ChatGPT2A
 ## Core Rules
 
 - Use the user's custom API, not the official `imagegen` skill or official image generation tools, unless the user explicitly overrides this.
-- Default base URL: `https://chat.codexcli.club`.
+- Default base URL: `https://codexcli.club`.
 - Default model: `gpt-image-2`.
 - Text-to-image endpoint: `POST /v1/images/generations` with JSON.
 - Image-edit endpoint: `POST /v1/images/edits` with multipart form data.
@@ -19,7 +19,7 @@ description: Generate and edit raster images through the user's custom ChatGPT2A
 
 ## Key Setup
 
-If no API key is configured, guide the user to [https://chat.codexcli.club/api-keys/](https://chat.codexcli.club/api-keys/) to create a personal API key, then ask them to paste the key back into the chat.
+If no API key is configured, guide the user to [https://codexcli.club/api-keys/](https://codexcli.club/api-keys/) to create a personal API key, then ask them to paste the key back into the chat.
 
 When the user provides the key, create the skill-local variable file for them:
 
@@ -32,7 +32,7 @@ This writes `<skill-dir>/variables.env` with:
 
 ```dotenv
 CHAT_CODEXCLI_API_KEY="<personal-api-key>"
-CHAT_CODEXCLI_BASE_URL="https://chat.codexcli.club"
+CHAT_CODEXCLI_BASE_URL="https://codexcli.club"
 CHAT_CODEXCLI_IMAGE_MODEL="gpt-image-2"
 ```
 
@@ -64,7 +64,7 @@ Pass `--api-key` only when configuring the variable file or when the user explic
 Text-to-image:
 
 ```bash
-curl https://chat.codexcli.club/v1/images/generations \
+curl https://codexcli.club/v1/images/generations \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer <personal-api-key>" \
   -d '{"model":"gpt-image-2","prompt":"一张极简产品海报","n":1}'
@@ -73,7 +73,7 @@ curl https://chat.codexcli.club/v1/images/generations \
 Image edit:
 
 ```bash
-curl https://chat.codexcli.club/v1/images/edits \
+curl https://codexcli.club/v1/images/edits \
   -H "Authorization: Bearer <personal-api-key>" \
   -F "model=gpt-image-2" \
   -F "prompt=改成赛博朋克夜景" \
@@ -87,4 +87,4 @@ When using PowerShell, prefer a single-line curl command or PowerShell backticks
 - Use `--param key=value` to pass extra API fields such as `size=1024x1024`, `quality=high`, or provider-specific options.
 - The script writes a `response.json` manifest and downloads/saves returned `b64_json`, `url`, or data-URL image outputs.
 - If the API returns only remote URLs and they cannot be downloaded, include the URLs in the final answer.
-- If no API key can be resolved, do not continue generation. Tell the user to create a key at `https://chat.codexcli.club/api-keys/`, paste it into chat, and then configure `variables.env` for them.
+- If no API key can be resolved, do not continue generation. Tell the user to create a key at `https://codexcli.club/api-keys/`, paste it into chat, and then configure `variables.env` for them.
