@@ -2,12 +2,12 @@
 
 Codex skill for generating and editing images through a custom ChatGPT2API-compatible image API.
 
-This skill uses `https://chat.codexcli.club` by default and calls:
+This skill uses `https://codexcli.club` by default and calls:
 
 - `POST /v1/images/generations` for text-to-image
 - `POST /v1/images/edits` for image-to-image edits
 
-It is designed to use your own personal API key from `chat.codexcli.club`, not the official image generation skill.
+It is designed to use your own personal API key from `codexcli.club`, not the official image generation skill.
 
 ## Install
 
@@ -29,7 +29,7 @@ Restart Codex after installing so the skill can be discovered.
 
 Create a personal API key at:
 
-https://chat.codexcli.club/api-keys/
+https://codexcli.club/api-keys/
 
 Then save it into the skill-local variable file:
 
@@ -84,7 +84,7 @@ The script resolves API keys in this order:
 4. `CHATGPT2API_IMAGE_API_KEY`
 5. `OPENAI_API_KEY`
 
-If no key is found, the skill will guide the user to create one at `https://chat.codexcli.club/api-keys/`.
+If no key is found, the skill will guide the user to create one at `https://codexcli.club/api-keys/`.
 
 ## Repository Layout
 
