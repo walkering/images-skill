@@ -30,8 +30,8 @@ MODEL_ENV_VARS = (
 )
 SKILL_DIR = Path(__file__).resolve().parents[1]
 DEFAULT_VARIABLES_FILE = SKILL_DIR / "variables.env"
-DEFAULT_BASE_URL = "https://chat.codexcli.club"
-DEFAULT_MODEL = "gpt-image-2"
+DEFAULT_BASE_URL = "https://codexcli.club"
+DEFAULT_MODEL = "gpt-image-2.6-sunburst"
 
 
 def read_text(value: str | None, file_path: str | None) -> str:
