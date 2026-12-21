@@ -29,7 +29,7 @@ Restart Codex after installing so the skill can be discovered.
 
 Create a personal API key at:
 
-https://codexcli.club/api-keys/
+https://codexcli.club/keys
 
 Then save it into the skill-local variable file:
 
